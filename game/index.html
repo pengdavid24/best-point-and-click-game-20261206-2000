@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwick Light — a point-and-click in one stormy evening</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="titlebar">
+    <div id="title-text">
+      <span id="game-title">EMBERWICK LIGHT</span>
+      <span id="game-subtitle">a point-and-click in one stormy evening</span>
+    </div>
+    <div id="title-buttons">
+      <button id="btn-help" type="button" title="How to play (H)">? Help</button>
+      <button id="btn-mute" type="button" title="Sound on/off (M)">Sound: on</button>
+      <button id="btn-restart" type="button" title="Start the evening again (R)">Restart</button>
+    </div>
+  </header>
+
+  <section id="scene-wrap">
+    <canvas id="scene" width="960" height="540" aria-label="Emberwick Light game scene. Click a glowing object to walk to it and use it."></canvas>
+    <div id="hotspot-label" hidden></div>
+    <div id="scene-name"></div>
+    <div id="fade"></div>
+
+    <div id="help-overlay" hidden>
+      <div class="panel">
+        <h2>How to play</h2>
+        <p>You are <strong>Mara Venn</strong>, keeper of Emberwick Light. A storm is rising and the
+        mail ship <em>Meridian</em> is coming in blind. Relight the lamp before she finds the rocks.</p>
+        <ul>
+          <li><strong>Click</strong> the ground to walk. Click a glowing object to walk over and use it.</li>
+          <li><strong>Verbs</strong> — Look, Take, Use, Talk (keys 1–4) — change what a click does. A plain click picks the sensible verb.</li>
+          <li><strong>Inventory</strong> — click an object to hold it, then click where it belongs. Look at your pocket watch for a hint.</li>
+          <li><strong>Talk</strong> to Biscuit the cat. He notices everything, and he remembers.</li>
+          <li><strong>Keyboard</strong> — arrow keys or A/D walk, Space advances dialogue, Esc puts an object down, H help, M mute, R restart.</li>
+        </ul>
+        <button id="btn-help-close" type="button">Back to the storm</button>
+      </div>
+    </div>
+
+    <div id="ending-overlay" hidden>
+      <div class="panel">
+        <h2>The light turns</h2>
+        <p id="ending-text">Out on the water the <em>Meridian</em> answers with two long blasts and
+        swings wide of the rocks. Emberwick Light sweeps the storm, steady as a heartbeat.</p>
+        <p id="ending-stats"></p>
+        <p id="ending-cat"></p>
+        <button id="btn-again" type="button">Play the evening again</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="dialogue" aria-live="polite">
+    <div id="dlg-speaker">Mara</div>
+    <p id="dlg-text">…</p>
+    <div id="dlg-choices"></div>
+    <div id="dlg-next">click or press Space ▸</div>
+  </section>
+
+  <section id="controls">
+    <div id="verbs" role="group" aria-label="Verbs">
+      <button type="button" data-verb="look" title="Look (1)">Look</button>
+      <button type="button" data-verb="take" title="Take (2)">Take</button>
+      <button type="button" data-verb="use" title="Use (3)">Use</button>
+      <button type="button" data-verb="talk" title="Talk (4)">Talk</button>
+    </div>
+    <div id="sentence">Walk to…</div>
+    <div id="inventory" role="group" aria-label="Inventory"></div>
+  </section>
+
+  <p id="status" role="status"></p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

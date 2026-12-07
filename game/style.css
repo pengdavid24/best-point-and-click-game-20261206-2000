@@ -1,0 +1,227 @@
+/* Emberwick Light — page chrome: a brass-and-storm frame around the painted scene,
+   a dialogue panel that reads like a logbook page, and an inventory strip of painted slots. */
+:root {
+  --ink: #101623;
+  --panel: #1b2338;
+  --panel-2: #232e4a;
+  --brass: #d9a441;
+  --brass-soft: #f0c979;
+  --parchment: #f3e7cf;
+  --muted: #9fb0cf;
+  --accent: #ff8a5c;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  background: radial-gradient(1200px 700px at 50% -10%, #2a3757 0%, #131a2c 55%, #0a0f1d 100%);
+  color: var(--parchment);
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100%;
+}
+#stage {
+  width: min(1020px, 98vw);
+  margin: 10px auto 16px;
+  background: linear-gradient(180deg, #1d2742, #141c30);
+  border: 1px solid #3a4a73;
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(240, 201, 121, 0.18);
+  padding: 10px 12px 12px;
+}
+#titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 4px 8px;
+}
+#game-title {
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  color: var(--brass-soft);
+  font-weight: bold;
+}
+#game-subtitle {
+  display: block;
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+#title-buttons { display: flex; gap: 6px; }
+button {
+  font-family: inherit;
+  background: linear-gradient(180deg, #2c3a5f, #1f2a47);
+  color: var(--parchment);
+  border: 1px solid #4a5d8f;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--brass); color: #fff; }
+button:focus-visible { outline: 2px solid var(--brass-soft); outline-offset: 2px; }
+#scene-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #0a0f1d;
+  box-shadow: inset 0 0 0 1px rgba(240, 201, 121, 0.12);
+  background: #0d1424;
+}
+#scene { display: block; width: 100%; height: auto; cursor: pointer; }
+#hotspot-label {
+  position: absolute;
+  transform: translate(-50%, -130%);
+  background: rgba(13, 19, 34, 0.92);
+  border: 1px solid var(--brass);
+  color: #ffe9bb;
+  font-size: 15px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  z-index: 5;
+}
+#scene-name {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 233, 187, 0.92);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  z-index: 4;
+}
+#fade {
+  position: absolute;
+  inset: 0;
+  background: #060a14;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+  z-index: 6;
+}
+#help-overlay, #ending-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 11, 22, 0.52);
+  z-index: 8;
+}
+#help-overlay[hidden], #ending-overlay[hidden] { display: none; }
+.panel {
+  max-width: 560px;
+  width: 88%;
+  background: linear-gradient(180deg, #263354, #1a2440);
+  border: 1px solid var(--brass);
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.6);
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.panel h2 { margin: 0 0 8px; color: var(--brass-soft); letter-spacing: 0.06em; }
+.panel ul { padding-left: 20px; }
+.panel button { margin-top: 10px; font-size: 15px; padding: 8px 18px; }
+#ending-stats { color: var(--brass-soft); font-size: 16px; }
+#dialogue {
+  position: relative;
+  margin-top: 10px;
+  background: linear-gradient(180deg, #2a2340, #1e1a33);
+  border: 1px solid #574a7d;
+  border-left: 4px solid var(--brass);
+  border-radius: 10px;
+  padding: 10px 16px 22px;
+  min-height: 96px;
+  cursor: pointer;
+}
+#dlg-speaker {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass-soft);
+  margin-bottom: 3px;
+}
+#dlg-text { margin: 0; font-size: 18px; line-height: 1.45; color: #fdf6e3; }
+#dlg-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#dlg-choices button {
+  background: linear-gradient(180deg, #3d3468, #2b2450);
+  border-color: #7a6cb0;
+  font-size: 14.5px;
+}
+#dlg-next {
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-style: italic;
+}
+#controls {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 10px;
+}
+#verbs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#verbs button { font-size: 15px; padding: 8px 16px; }
+#verbs button.active {
+  background: linear-gradient(180deg, #8a6420, #6d4f16);
+  border-color: var(--brass-soft);
+  color: #fff7e0;
+}
+#sentence {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 16px;
+  font-style: italic;
+  color: #ffe9bb;
+  background: rgba(13, 19, 34, 0.55);
+  border: 1px dashed #4a5d8f;
+  border-radius: 10px;
+  padding: 6px 10px;
+  min-width: 170px;
+}
+#inventory {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+.inv-slot {
+  width: 74px;
+  background: linear-gradient(180deg, #24304f, #18223c);
+  border: 1px solid #42558a;
+  border-radius: 10px;
+  padding: 5px 4px 4px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--parchment);
+}
+.inv-slot canvas { display: block; margin: 0 auto; }
+.inv-slot .inv-name { font-size: 10.5px; line-height: 1.15; color: var(--muted); }
+.inv-slot.selected { border-color: var(--brass-soft); box-shadow: 0 0 0 2px rgba(217, 164, 65, 0.45); }
+.inv-slot.selected .inv-name { color: #ffe9bb; }
+.inv-empty {
+  width: 74px;
+  border: 1px dashed #33436e;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #5b6f9e;
+  font-size: 20px;
+}
+#status { margin: 8px 2px 0; font-size: 12.5px; color: var(--muted); min-height: 16px; }
+@media (max-width: 720px) {
+  #controls { flex-wrap: wrap; }
+  #sentence { order: 3; flex-basis: 100%; }
+  .inv-slot { width: 62px; }
+}
